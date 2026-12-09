@@ -36,7 +36,10 @@ public final class EKYCAmplifyLivenessRunner: EKYCPresentingLivenessRunner {
                                         presentation: state) { [weak self] result in
                 DispatchQueue.main.async { self?.finish(Self.map(result), completion: completion) }
             }
-            let host = UIHostingController(rootView: screen)
+            // SEC-5: no screenshots or screen recording of the face, as on the SDK's other secure screens, unless the
+            // partner allows screen capture.
+            let host = EKYCSecureHostViewController(hosting: UIHostingController(rootView: screen),
+                                                    secure: !start.allowsScreenCapture)
             host.modalPresentationStyle = .fullScreen
             host.isModalInPresentation = true
             self.host = host
